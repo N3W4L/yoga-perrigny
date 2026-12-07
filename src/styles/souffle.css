@@ -2322,8 +2322,8 @@ html.journey-3d.is-jumping .plane:not([data-jump-keep]) {
   visibility: hidden;
 }
 
-/* Accent : 10 % de la page. Seulement le bouton principal et le mot en
-   italique de chaque titre (signature du site). */
+/* Accent : 10 % de la page. Seulement les boutons d'action et « d'Éveil »
+   sur l'accueil ; les titres des rubriques restent neutres. */
 .souffle .sbtn,
 .sheet .sbtn,
 html.journey-3d .sheet .sbtn,
@@ -2341,14 +2341,8 @@ html.journey-3d .night .sbtn:hover {
   color: var(--night);
 }
 
-.s-hero h1 em,
-.night h2 em,
-html.journey-3d .sheet h2 em {
+.s-hero h1 em {
   color: var(--accent);
-}
-
-.sheet h2 em {
-  color: var(--accent-ink);
 }
 
 /* Unslop (skill de Damir Sokolovsky, @heydamir, CC BY 4.0) :
