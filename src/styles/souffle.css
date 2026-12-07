@@ -11,11 +11,12 @@
   --ink: #1c1916;
   --muted: #5a544c;
   --paper: #faf7f2;
-  /* Accent (règle 60-30-10) : terracotta safran, chaud face au vert froid.
-     --accent sur fond sombre, --accent-ink pour du texte sur fond clair. */
-  --accent: #e0703a;
-  --accent-hover: #eb8650;
-  --accent-ink: #a8481c;
+  /* Accent (règle 60-30-10) : safran doré, chaud face au vert froid.
+     --accent sur fond sombre, --accent-ink pour du texte sur fond clair.
+     Mêmes valeurs dans global.css (pages légales, 404). */
+  --accent: #e3a83f;
+  --accent-hover: #edb95c;
+  --accent-ink: #8a5a0b;
   background: var(--sand);
   color: var(--ink);
   overflow-x: clip;
