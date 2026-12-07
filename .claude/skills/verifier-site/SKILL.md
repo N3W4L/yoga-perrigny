@@ -42,7 +42,7 @@ node .claude/skills/verifier-site/scripts/tailles.cjs
 ```
 
 14 tailles, du petit mobile (320 px) au grand écran (2560 px), plus le
-téléphone en paysage. Le trajet 3D ne s'active qu'à partir de 768 × 640 px
+téléphone en paysage. Le trajet 3D ne s'active que si chaque écran tient (≥ 1200 × 580, ≥ 1000 × 700 ou ≥ 768 × 880 px)
 (souffle.ts) ; en dessous, lecture à plat. Toute ligne autre que « OK »
 signale un écran coupé ou un débordement horizontal.
 

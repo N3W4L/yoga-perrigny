@@ -265,6 +265,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  opacity: 0.55;
 }
 
 .ring {
@@ -273,9 +274,25 @@
 }
 
 .ring ellipse,
-.ring circle {
+.ring circle,
+.ring path {
   fill: none;
   stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ring-1 path {
+  stroke-width: 1.4;
+}
+
+.ring-2 path {
+  stroke-width: 1;
+}
+
+.ring-4 path {
+  stroke-width: 0.8;
 }
 
 .ring-1 {

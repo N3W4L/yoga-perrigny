@@ -211,3 +211,15 @@ export function createLogoTunnel(canvas: HTMLCanvasElement, lastStation: number)
   resize();
   return { draw, resize };
 }
+
+/** Le même dessin, à plat, en tracés SVG (repère : cercle de rayon 1 centré en 0) :
+    décor fixe de la lecture à plat, sans canevas ni script. */
+export function logoPaths() {
+  const d = (points: Point[]) =>
+    points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(4)} ${y.toFixed(4)}`).join('');
+  const pieces = logoPieces();
+  return {
+    outline: pieces.filter(([, tick]) => !tick).map(([points]) => d(points)),
+    ticks: pieces.filter(([, tick]) => tick).map(([points]) => d(points)),
+  };
+}
