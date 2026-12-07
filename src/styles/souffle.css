@@ -11,6 +11,12 @@
   --ink: #1c1916;
   --muted: #5a544c;
   --paper: #faf7f2;
+  /* Accent (règle 60-30-10) : safran doré, chaud face au vert froid.
+     --accent sur fond sombre, --accent-ink pour du texte sur fond clair.
+     Mêmes valeurs dans global.css (pages légales, 404). */
+  --accent: #e3a83f;
+  --accent-hover: #edb95c;
+  --accent-ink: #8a5a0b;
   background: var(--sand);
   color: var(--ink);
   overflow-x: clip;
@@ -2314,4 +2320,47 @@ html.journey-3d .progress-count {
    défile entre l'écran de départ et celui d'arrivée (souffle.ts). */
 html.journey-3d.is-jumping .plane:not([data-jump-keep]) {
   visibility: hidden;
+}
+
+/* Accent : 10 % de la page, seulement ce qui doit attirer l'œil. */
+.souffle .sbtn,
+.sheet .sbtn,
+html.journey-3d .sheet .sbtn,
+html.journey-3d .night .sbtn {
+  background: var(--accent);
+  color: var(--night);
+  border: 0;
+}
+
+.souffle .sbtn:hover,
+.sheet .sbtn:hover,
+html.journey-3d .sheet .sbtn:hover,
+html.journey-3d .night .sbtn:hover {
+  background: var(--accent-hover);
+  color: var(--night);
+}
+
+.s-hero h1 em,
+.night h2 em,
+html.journey-3d .sheet h2 em {
+  color: var(--accent);
+}
+
+.sheet h2 em {
+  color: var(--accent-ink);
+}
+
+.s-news-label,
+.s-news li + li::before {
+  color: var(--accent);
+}
+
+.progress circle:not(.track),
+html.journey-3d .progress circle:not(.track) {
+  stroke: var(--accent);
+}
+
+.s-links a.is-active,
+html.journey-3d .s-links a.is-active {
+  box-shadow: inset 0 -2px 0 var(--accent);
 }

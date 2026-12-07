@@ -67,6 +67,10 @@
   --greige: #6a655d;
   --muted: #534e47;
   --clay: #a8654a;
+  /* Accent safran doré, comme sur l'accueil (souffle.css). */
+  --accent: #e3a83f;
+  --accent-hover: #edb95c;
+  --accent-ink: #8a5a0b;
   --header-h: 4.25rem;
   --wrap: 72rem;
   --measure: 38rem;
@@ -876,4 +880,24 @@ strong {
   a {
     color: black;
   }
+}
+
+/* Accent safran doré (10 %) : bouton principal, surtitres, sélection. */
+.btn:not(.btn-ghost, .header-write) {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.btn:not(.btn-ghost, .header-write):hover {
+  background: var(--accent-hover);
+  color: var(--ink);
+}
+
+.eyebrow {
+  color: var(--accent-ink);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 40%, white);
+  color: var(--ink);
 }
