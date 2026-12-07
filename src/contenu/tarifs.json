@@ -8,31 +8,31 @@
       "intitule": "Adhésion",
       "montant": "30 €",
       "mentions": [
-        "Chèque à Chemins d’Éveil."
+        "Chèque à Chemins d’Éveil"
       ]
     },
     {
       "intitule": "Yoga classique",
       "montant": "175 €",
       "mentions": [
-        "Chèque à la professeure.",
-        "En plus de l’adhésion."
+        "Chèque à la professeure",
+        "En plus de l’adhésion"
       ]
     },
     {
       "intitule": "Tarif réduit",
       "montant": "85 €",
       "mentions": [
-        "Pour les faibles revenus."
+        "Pour les faibles revenus"
       ]
     },
     {
       "intitule": "Yoga adapté",
       "montant": "185 €",
       "mentions": [
-        "Chèque à Chemins d’Éveil.",
-        "Adhésion comprise.",
-        "Tarif réduit : voir le président."
+        "Chèque à Chemins d’Éveil",
+        "Adhésion comprise",
+        "Tarif réduit : voir le président"
       ]
     }
   ],

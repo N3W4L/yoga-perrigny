@@ -901,3 +901,11 @@ strong {
   background: color-mix(in srgb, var(--accent) 40%, white);
   color: var(--ink);
 }
+
+/* Unslop : surtitres et bouton de menu en minuscules. */
+.eyebrow,
+.nav-toggle {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.875rem;
+}
