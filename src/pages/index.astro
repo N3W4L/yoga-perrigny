@@ -75,6 +75,8 @@ const structuredData = JSON.stringify({
     addressCountry: 'FR',
   },
 }).replace(/</g, '\\u003c');
+import { logoPaths } from '../scripts/logo3d';
+const logo = logoPaths();
 ---
 
 <Base title={reglages.seo.titre} description={reglages.seo.description}>
@@ -117,12 +119,9 @@ const structuredData = JSON.stringify({
           <div class="world">
       <section class="plane s-hero" data-station="0" id="accueil" aria-labelledby="souffle-title">
         <div class="orb" aria-hidden="true">
-          <svg viewBox="0 0 800 800">
-            <g class="ring ring-1"><ellipse cx="400" cy="400" rx="360" ry="328" /></g>
-            <g class="ring ring-2"><ellipse cx="400" cy="400" rx="286" ry="308" transform="rotate(16 400 400)" /></g>
-            <g class="ring ring-3"><ellipse cx="400" cy="400" rx="198" ry="180" /></g>
-            <g class="ring ring-4"><ellipse cx="400" cy="400" rx="108" ry="122" transform="rotate(-12 400 400)" /></g>
-            <circle class="core" cx="400" cy="400" r="3.5" />
+          <svg viewBox="-1.2 -1.2 2.4 2.4">
+            <g class="ring ring-1">{logo.outline.map((d) => <path d={d} />)}</g>
+            <g class="ring ring-4">{logo.ticks.map((d) => <path d={d} />)}</g>
           </svg>
         </div>
         <div class="s-hero-copy">
@@ -397,9 +396,8 @@ const structuredData = JSON.stringify({
           <>
             <section class="plane night" data-station={at('stage')} id="stage" aria-labelledby="stage-title">
               <div class="night-orb" aria-hidden="true">
-                <svg viewBox="0 0 800 800">
-                  <g class="ring ring-2"><ellipse cx="400" cy="400" rx="300" ry="270" /></g>
-                  <g class="ring ring-4"><ellipse cx="400" cy="400" rx="180" ry="200" /></g>
+                <svg viewBox="-1.2 -1.2 2.4 2.4">
+                  <g class="ring ring-2">{logo.outline.map((d) => <path d={d} />)}</g>
                 </svg>
               </div>
               <div class="s-wrap">

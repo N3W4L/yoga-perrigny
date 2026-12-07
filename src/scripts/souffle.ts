@@ -26,13 +26,17 @@ function lowPower() {
 
 if (root) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Trajet 3D seulement si chaque écran tient : au moins 768 px de large et
-     640 px de haut. En dessous (téléphone en paysage, petit écran), lecture à plat. */
-  const tooSmall = window.matchMedia('(max-width: 767px), (max-height: 639px)');
-  const canFly = !reduce && !tooSmall.matches && !lowPower();
+  /* Trajet 3D seulement si chaque écran tient sans être coupé (mesuré avec
+     verifier-site/scripts/tailles.cjs) : plus la fenêtre est étroite, plus le texte
+     s'allonge, plus il faut de hauteur. Portable à fenêtre basse (≥ 1200 × 580) compris.
+     En dessous (téléphone, petite tablette, fenêtre réduite), lecture à plat. */
+  const fits = window.matchMedia(
+    '(min-width: 1200px) and (min-height: 580px), (min-width: 1000px) and (min-height: 700px), (min-width: 768px) and (min-height: 880px)',
+  );
+  const canFly = !reduce && fits.matches && !lowPower();
   // Rotation de l'appareil ou fenêtre redimensionnée au-delà du seuil : on recharge
   // pour passer proprement d'un mode à l'autre.
-  tooSmall.addEventListener('change', () => window.location.reload());
+  fits.addEventListener('change', () => window.location.reload());
   const planes = [...root.querySelectorAll<HTMLElement>('.plane')];
   const progress = root.querySelector<SVGCircleElement>('[data-progress]');
 
