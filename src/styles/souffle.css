@@ -1754,7 +1754,7 @@ html.journey-3d .lieu-grid {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress {
+  html:not(.journey-3d) .progress {
     display: none;
   }
 

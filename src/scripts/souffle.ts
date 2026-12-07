@@ -9,34 +9,16 @@ const DECOR: 'logo' | 'anneaux' = 'logo';
 
 const root = document.querySelector<HTMLElement>('.souffle');
 
-/** Indices d'appareil modeste (API non standard, absentes de certains navigateurs). */
-type NavigatorHints = Navigator & {
-  connection?: { saveData?: boolean; effectiveType?: string };
-  deviceMemory?: number;
-};
-
-function lowPower() {
-  const hints = navigator as NavigatorHints;
-  const connection = hints.connection;
-  const memory = hints.deviceMemory;
-  const cores = navigator.hardwareConcurrency;
-  const slow = connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g';
-  return Boolean(connection?.saveData) || Boolean(slow) || (typeof memory === 'number' && memory <= 2) || (typeof cores === 'number' && cores <= 2);
-}
-
 if (root) {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Trajet 3D seulement si chaque écran tient sans être coupé (mesuré avec
-     verifier-site/scripts/tailles.cjs) : plus la fenêtre est étroite, plus le texte
-     s'allonge, plus il faut de hauteur. Portable à fenêtre basse (≥ 1200 × 580) compris.
-     En dessous (téléphone, petite tablette, fenêtre réduite), lecture à plat. */
-  const fits = window.matchMedia(
-    '(min-width: 1200px) and (min-height: 580px), (min-width: 1000px) and (min-height: 700px), (min-width: 768px) and (min-height: 880px)',
-  );
-  const canFly = !reduce && fits.matches && !lowPower();
-  // Rotation de l'appareil ou fenêtre redimensionnée au-delà du seuil : on recharge
+  /* Trajet 3D partout, sauf sur smartphone (écran étroit, ou tactile tenu en
+     paysage) : là, lecture à plat. */
+  const phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
+  const canFly = !phone.matches;
+  // Rotation du téléphone ou fenêtre redimensionnée au-delà du seuil : on recharge
   // pour passer proprement d'un mode à l'autre.
-  fits.addEventListener('change', () => window.location.reload());
+  phone.addEventListener('change', () => window.location.reload());
+  // « Réduire les animations » n'agit que sur la lecture à plat.
+  const reduce = !canFly && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const planes = [...root.querySelectorAll<HTMLElement>('.plane')];
   const progress = root.querySelector<SVGCircleElement>('[data-progress]');
 

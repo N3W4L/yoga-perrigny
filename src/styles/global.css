@@ -840,9 +840,10 @@ strong {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  /* Le trajet 3D (ordinateur, tablette) reste animé, à la demande du club. */
+  html:not(.journey-3d) *,
+  html:not(.journey-3d) *::before,
+  html:not(.journey-3d) *::after {
     animation: none !important;
     transition: none !important;
   }
