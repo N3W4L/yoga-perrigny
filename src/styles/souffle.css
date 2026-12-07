@@ -2322,7 +2322,8 @@ html.journey-3d.is-jumping .plane:not([data-jump-keep]) {
   visibility: hidden;
 }
 
-/* Accent : 10 % de la page, seulement ce qui doit attirer l'œil. */
+/* Accent : 10 % de la page. Seulement le bouton principal et le mot en
+   italique de chaque titre (signature du site). */
 .souffle .sbtn,
 .sheet .sbtn,
 html.journey-3d .sheet .sbtn,
@@ -2350,17 +2351,33 @@ html.journey-3d .sheet h2 em {
   color: var(--accent-ink);
 }
 
-.s-news-label,
-.s-news li + li::before {
-  color: var(--accent);
+/* Unslop (skill de Damir Sokolovsky, @heydamir, CC BY 4.0) :
+   petits titres en minuscules, sans capitales espacées ; décor fixe à plat. */
+.s-links a {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
 }
 
-.progress circle:not(.track),
-html.journey-3d .progress circle:not(.track) {
-  stroke: var(--accent);
+.s-write,
+.s-menu summary {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.85rem;
 }
 
-.s-links a.is-active,
-html.journey-3d .s-links a.is-active {
-  box-shadow: inset 0 -2px 0 var(--accent);
+html body .souffle :is(.s-kicker, .s-hero-foot, .chap, .label, .facts .label, .breaks h4, .prices .label, .day-group h3, .stage-facts h3, .voice figcaption, .feature-quote figcaption, .s-news-label, .meta) {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.875rem;
+}
+
+.s-hero::before {
+  display: none;
+}
+
+.orb,
+.orb .ring,
+.night-orb .ring {
+  animation: none;
 }
