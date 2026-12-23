@@ -1,0 +1,25 @@
+---
+/**
+ * Un écran du trajet. `ton` choisit la lumière : « nuit » (fond vert sombre)
+ * ou « jour » (papier clair) ; toutes les couleurs en découlent (styles/base.css).
+ */
+interface Props {
+  id: string;
+  ton?: 'jour' | 'nuit';
+  /** Entrée de menu à allumer, si l'écran n'a pas la sienne. */
+  parent?: string;
+}
+const { id, ton = 'jour', parent } = Astro.props;
+---
+
+<section
+  class:list={['plane', `plane-${id}`, ton === 'nuit' ? 'tone-night' : 'tone-day']}
+  id={id}
+  data-nav={parent}
+  aria-labelledby={`${id}-titre`}
+>
+  <div class="wrap plane-body">
+    <slot />
+  </div>
+  <slot name="pied" />
+</section>

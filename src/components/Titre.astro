@@ -1,0 +1,16 @@
+---
+/** Titre d'un écran, avec un surtitre facultatif (une date, une saison…). */
+import { inline } from '../lib/md';
+
+interface Props {
+  id: string;
+  titre: string;
+  surtitre?: string;
+}
+const { id, titre, surtitre } = Astro.props;
+---
+
+<div class="titre">
+  {surtitre && <p class="surtitre">{surtitre}</p>}
+  <h2 id={`${id}-titre`} set:html={inline(titre)} />
+</div>

@@ -35,7 +35,9 @@ const CENTER_Y = 0.46;
 const SWAY_X = 0.32;
 const SWAY_Y = 0.14;
 /** Présence du décor au repos sur un écran de lecture (1 = pleine). */
-const REST_PRESENCE = 0.26;
+const REST_PRESENCE = 0.2;
+/** Accueil : le logo est entier à droite du titre ; la caméra se recentre en y entrant. */
+const HOME_X = 0.725;
 
 /* Géométrie relevée sur le dessin du logo (1208 × 1300 px), ramenée à un
    cercle de rayon 1 centré en (0, 0). */
@@ -144,8 +146,9 @@ export function createLogoTunnel(canvas: HTMLCanvasElement, lastStation: number)
   let ratio = 1;
   let drawn = Number.NaN;
 
-  const styles = getComputedStyle(canvas);
-  const linen = styles.getPropertyValue('--linen').trim() || '#d9c7a4';
+  /** Couleur du trait, de jour (vert) et de nuit (lin). */
+  const DAY = [63, 92, 74];
+  const NIGHT = [228, 211, 172];
 
   const resize = () => {
     ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -156,21 +159,27 @@ export function createLogoTunnel(canvas: HTMLCanvasElement, lastStation: number)
     drawn = Number.NaN;
   };
 
-  /** @param position caméra, en écrans (0 = accueil, 1 = écran suivant…). */
-  const draw = (position: number) => {
+  /** @param position caméra, en écrans (0 = accueil, 1 = écran suivant…). @param night 1 = nuit, 0 = jour. */
+  const draw = (position: number, night: number) => {
     if (!context || width === 0) return;
-    if (Math.abs(position - drawn) < 0.0005) return;
+    if (position === drawn) return;
     drawn = position;
 
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
-    context.strokeStyle = linen;
+    context.strokeStyle = `rgb(${DAY.map((c, i) => Math.round(c + (NIGHT[i] - c) * night)).join(' ')})`;
     context.lineCap = 'round';
     context.lineJoin = 'round';
 
-    const size = Math.min(width * 0.34, height * 0.4);
-    const centerX = width / 2;
-    const centerY = height * CENTER_Y;
+    // Fenêtre plus haute que large : le logo reste centré, au-dessus du titre.
+    const wide = width > height;
+    const enter = Math.min(1, position / 0.8);
+    const home = 1 - enter * enter * (3 - 2 * enter);
+    const travelSize = Math.min(width * 0.34, height * 0.4);
+    const homeSize = wide ? Math.min(width * 0.21, height * 0.38) : Math.min(width * 0.3, height * 0.2);
+    const size = travelSize + (homeSize - travelSize) * home;
+    const centerX = width * (0.5 + (wide ? HOME_X - 0.5 : 0) * home);
+    const centerY = height * (CENTER_Y + (wide ? 0.04 : -0.16) * home);
     // Caméra : avance de `position` et dérive doucement, sans bouger à l'accueil.
     const camX = SWAY_X * Math.sin(position * 0.8);
     const camY = SWAY_Y * Math.sin(position * 0.55);

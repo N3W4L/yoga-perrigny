@@ -1,0 +1,20 @@
+---
+import { association, contact } from '../../contenu';
+import { inline } from '../../lib/md';
+import Ecran from '../Ecran.astro';
+import Footer from '../Footer.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="contact" ton="nuit">
+  <Titre id="contact" titre={contact.titre} surtitre={contact.chapitre} />
+  <p set:html={inline(contact.texte)} />
+  <p><a class="courriel" href={`mailto:${association.email}`}>{association.email}</a></p>
+  <p class="personne">
+    <span>{association.contact_nom}</span>
+    <a href={`tel:${association.telephone}`}>{association.telephone_affiche}</a>
+    <a href={`mailto:${association.contact_email}`}>{association.contact_email}</a>
+  </p>
+  <p><a href="#inscriptions">{contact.lien_envoi}</a></p>
+  <Footer slot="pied" />
+</Ecran>

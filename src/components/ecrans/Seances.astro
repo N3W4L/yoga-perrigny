@@ -1,0 +1,57 @@
+---
+import { interruptions, seances } from '../../contenu';
+import { inline, siteUrl } from '../../lib/md';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="seances">
+  <div class="texte">
+    <Titre id="seances" titre={seances.titre} surtitre={seances.chapitre} />
+    <p class="lede" set:html={inline(seances.accroche)} />
+    <p set:html={inline(seances.texte)} />
+  </div>
+  <ol class="semaine">
+    {
+      seances.jours.map((jour) => (
+        <li>
+          <h3>{jour.jour}</h3>
+          <ul>
+            {jour.seances.map((seance) => (
+              <li>
+                <span class="heure">{seance.horaire}</span>
+                <span class="prof">
+                  {seance.professeure}
+                  {seance.type === 'Yoga adapté' && <span class="adapte">{seance.type}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    interruptions.length > 0 && (
+      <div class="pauses">
+        <h3>{seances.interruptions.titre}</h3>
+        {interruptions.map((periode) => (
+          <div>
+            <h4>{periode.titre}</h4>
+            <ul>
+              {periode.lignes.map((ligne) => (
+                <li set:html={inline(ligne)} />
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p>
+          <a href={siteUrl(seances.interruptions.document.fichier)}>
+            {seances.interruptions.document.texte}
+            <span class="sr-only"> (PDF)</span>
+          </a>
+        </p>
+      </div>
+    )
+  }
+</Ecran>

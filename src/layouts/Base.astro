@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import '../styles/base.css';
 import spectralItalic from '../fonts/spectral-latin-400-italic.woff2?url';
 import dmSans from '../fonts/dm-sans-latin-400-normal.woff2?url';
 
@@ -42,7 +42,7 @@ const csp = [
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
-    <meta name="theme-color" content="#F4EEE3" />
+    <meta name="theme-color" content="#131c17" />
     <meta name="author" content="Association Chemins d’Éveil" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content={csp} />

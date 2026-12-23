@@ -8,7 +8,7 @@
  *
  * Étalonnage commun, accordé à la palette (sable, lin, sauge) : saturation
  * réduite, noirs légèrement relevés (rendu mat), tonalité chaude, verts
- * apaisés, légère accentuation. Cadrages : 3:2 (salle), 4:5 (bâtiment),
+ * apaisés, légère accentuation. Cadrages : 3:2 (salle), 3:2 (bâtiment),
  * carré centré sur le visage (portrait).
  */
 import sharp from 'sharp';
@@ -39,11 +39,11 @@ const jobs = [
     width: 1100,
   },
   {
-    // Bâtiment rue du moulin, 1024 × 768 : cadrage 4:5 sur la façade et les fleurs.
+    // Bâtiment rue du moulin, 1024 × 768 : cadrage 3:2, la rue et la façade.
     file: 'salle-exterieur.jpg',
     output: 'salle-exterieur-cadre.jpg',
-    crop: { left: 330, top: 0, width: 614, height: 768 },
-    width: 900,
+    crop: { left: 0, top: 60, width: 1024, height: 683 },
+    width: 1024,
   },
   {
     // Portrait d'Anne-Marie Meudre, tiré de sa plaquette (978 × 677).

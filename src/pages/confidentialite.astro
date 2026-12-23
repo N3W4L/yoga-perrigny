@@ -1,5 +1,4 @@
 ---
-import BackToTop from '../components/BackToTop.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Base from '../layouts/Base.astro';
@@ -11,13 +10,12 @@ const page = textPage('confidentialite');
 
 <Base title={page.titre_onglet} description={page.description}>
   <Header />
-  <main id="contenu" class="page-main">
-    <article class="wrap prose">
-      {page.surtitre && <p class="eyebrow">{page.surtitre}</p>}
+  <main id="contenu" class="page">
+    <article class="wrap page-texte">
+      {page.surtitre && <p class="surtitre">{page.surtitre}</p>}
       <h1>{page.titre}</h1>
       <Fragment set:html={page.html} />
     </article>
   </main>
   <Footer />
-  <BackToTop />
 </Base>

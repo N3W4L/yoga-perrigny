@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import { association, professeures, slotsOf } from '../../contenu';
+import { inline, siteUrl } from '../../lib/md';
+import { photo } from '../../lib/photos';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+
+const liste = professeures.liste.map((prof) => ({ ...prof, portrait: photo(prof.photo) }));
+---
+
+<Ecran id="professeurs">
+  <Titre id="professeurs" titre={professeures.titre} surtitre={professeures.chapitre} />
+  <ul class="equipe">
+    {
+      liste.map((prof) => (
+        <li class:list={[prof.presentation.length > 0 && 'detail']}>
+          <div class="qui">
+            <h3>{prof.nom}</h3>
+            <p class="type">{prof.type}</p>
+            <ul>
+              {slotsOf(prof.nom).map((slot) => (
+                <li>{slot}</li>
+              ))}
+            </ul>
+            {prof.fiche && (
+              <a href={siteUrl(prof.fiche)}>
+                Fiche de présentation<span class="sr-only"> de {prof.nom} (PDF)</span>
+              </a>
+            )}
+          </div>
+          {prof.presentation.length > 0 && (
+            <div class="parcours">
+              {prof.presentation.map((paragraphe) => (
+                <p set:html={inline(paragraphe)} />
+              ))}
+            </div>
+          )}
+          {prof.portrait && (
+            <Picture
+              src={prof.portrait}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpeg"
+              widths={[160, 320]}
+              sizes="9rem"
+              alt={`Portrait de ${prof.nom}, professeure de yoga à l’association ${association.nom}.`}
+            />
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Ecran>

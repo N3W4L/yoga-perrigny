@@ -1,0 +1,32 @@
+---
+import { tarifs } from '../../contenu';
+import { inline } from '../../lib/md';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="tarifs">
+  <div class="entete">
+    <Titre id="tarifs" titre={tarifs.titre} surtitre={tarifs.chapitre} />
+    <p set:html={inline(tarifs.texte)} />
+  </div>
+  <ul class="prix">
+    {
+      tarifs.prix.map((prix) => (
+        <li>
+          <h3>{prix.intitule}</h3>
+          <strong>{prix.montant}</strong>
+          {prix.mentions.map((mention) => (
+            <span set:html={inline(mention)} />
+          ))}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="essai">
+    <h3>{tarifs.premiere_fois_titre}</h3>
+    <ul>
+      {tarifs.premiere_fois.map((point) => <li set:html={inline(point)} />)}
+    </ul>
+  </div>
+</Ecran>

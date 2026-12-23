@@ -52,11 +52,12 @@ Bon à savoir :
 - **Les horaires** se changent une seule fois, dans **Séances** : ils sont
   repris automatiquement sur la fiche de chaque professeure et sur l’écran
   Yoga adapté (le nom de la professeure doit être écrit pareil partout).
-- **Le stage** : après la date, décochez « Le stage » dans **Réglages** ; les
-  écrans Stage et Programme disparaissent, ainsi que leur entrée dans le menu
-  et dans « À la une ».
+- **Le stage** : il se retire tout seul la nuit qui suit son « dernier jour »
+  (écrans Stage et Programme, menu, « À la une »). Pour le prochain stage,
+  mettez à jour les textes et cette date. Les périodes d’interruption ont aussi
+  un « dernier jour ». La case « Le stage » des **Réglages** le masque avant.
 - **Photos** : préférez des photos nettes, d’au moins 1 200 pixels de large,
-  horizontales (3:2) pour le club, verticales (4:5) pour le lieu. Le site les
+  horizontales (3:2). Le site les
   optimise. Pour leur donner la même retouche que les photos actuelles,
   demandez à la personne qui gère le code de lancer `npm run photos`.
 - **Documents PDF** : dans un champ « Fichier PDF », choisissez ou ajoutez le
