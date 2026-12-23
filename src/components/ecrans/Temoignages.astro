@@ -1,0 +1,30 @@
+---
+import { temoignages } from '../../contenu';
+import { typo } from '../../lib/md';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="paroles">
+  <div class="texte">
+    <Titre id="paroles" titre={temoignages.titre} surtitre={temoignages.chapitre} />
+    <figure class="citation">
+      <blockquote><p>{typo(`« ${temoignages.citation.texte} »`)}</p></blockquote>
+      <figcaption>{temoignages.citation.auteur}</figcaption>
+    </figure>
+  </div>
+  <div class="voix">
+    {
+      temoignages.voix.map((voix) => (
+        <figure>
+          <blockquote>
+            {voix.phrases.map((phrase) => (
+              <p>{typo(`« ${phrase} »`)}</p>
+            ))}
+          </blockquote>
+          <figcaption>{voix.auteur}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</Ecran>

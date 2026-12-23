@@ -1,0 +1,35 @@
+---
+import { adapte, adaptedSlots } from '../../contenu';
+import { inline, typo } from '../../lib/md';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="adapte">
+  <div class="texte">
+    <Titre id="adapte" titre={adapte.titre} surtitre={adapte.chapitre} />
+    <p class="lede" set:html={inline(adapte.accroche)} />
+    {adapte.paragraphes.map((paragraphe) => <p set:html={inline(paragraphe)} />)}
+  </div>
+  <dl class="fiche tone-night">
+    {
+      adaptedSlots.map((slot) => (
+        <div>
+          <dt>{adapte.intitule_seance}</dt>
+          <dd>
+            <strong>{typo(slot.label)}</strong>
+            <span>avec {slot.teacher}</span>
+          </dd>
+        </div>
+      ))
+    }
+    {
+      adapte.infos.map((info) => (
+        <div>
+          <dt>{info.intitule}</dt>
+          <dd set:html={inline(info.texte)} />
+        </div>
+      ))
+    }
+  </dl>
+</Ecran>

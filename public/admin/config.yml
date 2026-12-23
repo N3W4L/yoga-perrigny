@@ -49,7 +49,7 @@ collections:
               - name: stage
                 label: Le stage (écrans Stage et Programme)
                 widget: boolean
-                hint: Décochez après la date du stage pour le retirer du site.
+                hint: Le stage se retire aussi tout seul après son dernier jour (écran Stage).
               - name: actualites
                 label: Le bloc « À la une » de l’accueil
                 widget: boolean
@@ -81,7 +81,6 @@ collections:
         icon: home
         file: src/contenu/accueil.json
         fields:
-          - { name: surtitre, label: Surtitre, widget: string }
           - &titre
             name: titre
             label: Titre
@@ -126,7 +125,8 @@ collections:
             name: chapitre
             label: Surtitre
             widget: string
-            hint: Petit texte en capitales au-dessus du titre. Le numéro de l’écran (01, 02…) est ajouté automatiquement.
+            required: false
+            hint: Petit texte au-dessus du titre, par exemple une date ou une saison. Facultatif.
           - *titre
           - &paragraphes
             name: paragraphes
@@ -197,6 +197,14 @@ collections:
                 summary: '{{fields.titre}}'
                 fields:
                   - { name: titre, label: Période, widget: string }
+                  - &fin
+                    name: fin
+                    label: Dernier jour
+                    widget: datetime
+                    type: date
+                    format: YYYY-MM-DD
+                    required: false
+                    hint: Passé ce jour, ce bloc disparaît tout seul du site (dans la nuit). Laissez vide pour ne jamais le retirer.
                   - { name: lignes, label: Lignes, label_singular: ligne, widget: list, field: { name: ligne, label: Ligne, widget: string } }
               - { <<: *document, label: Calendrier (PDF) }
 
@@ -237,10 +245,9 @@ collections:
             hint: Les horaires de chacune sont repris automatiquement de la grille des séances (même nom).
             fields:
               - { name: nom, label: Nom, widget: string }
-              - { name: initiales, label: Initiales (si pas de photo), widget: string, maxlength: 3 }
               - { name: type, label: Type de cours, widget: string }
               - { <<: *photo, label: Portrait, required: false, hint: Photo carrée ou centrée sur le visage. }
-              - { <<: *paragraphes, label: Présentation }
+              - { <<: *paragraphes, label: Présentation, required: false }
               - name: fiche
                 label: Fiche de présentation (PDF)
                 widget: file
@@ -303,6 +310,7 @@ collections:
           - *menu
           - *chapitre
           - *titre
+          - { <<: *fin, label: Dernier jour du stage }
           - { name: accroche, label: Phrase d’accroche, widget: string }
           - *paragraphes
           - name: rendez_vous
@@ -364,7 +372,7 @@ collections:
           - { name: texte_acces, label: Accessibilité, widget: string, hint: L’adresse et la salle se modifient dans « Réglages et coordonnées ». }
           - { name: texte_itineraire, label: Texte du lien d’itinéraire, widget: string }
           - { name: ressources, label: Ressources, label_singular: ressource, widget: list, required: false, field: { name: ressource, label: Ressource, widget: string }, hint: 'Lien : [texte](adresse)' }
-          - { <<: *photo, hint: Photo verticale de bonne qualité (format 4:5 conseillé). }
+          - { <<: *photo, hint: Photo horizontale de bonne qualité (format 3:2 conseillé). }
           - { name: photo_description, label: Description de la photo, widget: text }
           - { name: legende, label: Légende sous la photo, widget: string, required: false }
 

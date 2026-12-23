@@ -27,12 +27,24 @@ const marked = new Marked({
   },
 });
 
+/**
+ * Espaces insécables à la française : jamais de « ; », « : » ou « » » en début
+ * de ligne, ni d'horaire ou de prix coupé en deux.
+ */
+export function typo(text: string): string {
+  return text
+    .replace(/ (?=[;:!?»€])/g, '\u00a0')
+    .replace(/« /g, '«\u00a0')
+    .replace(/(\d) h(?= \d|\b)/g, '$1\u00a0h')
+    .replace(/(\d\u00a0h) (?=\d)/g, '$1\u00a0');
+}
+
 /** Texte court sur une ligne (titres, paragraphes simples) : pas de <p>. */
 export function inline(text: string): string {
-  return marked.parseInline(text, { async: false }) as string;
+  return marked.parseInline(typo(text), { async: false }) as string;
 }
 
 /** Texte long en plusieurs paragraphes (pages légales). */
 export function block(text: string): string {
-  return marked.parse(text, { async: false }) as string;
+  return marked.parse(typo(text), { async: false }) as string;
 }

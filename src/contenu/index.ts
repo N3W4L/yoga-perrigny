@@ -26,7 +26,13 @@ const texte = z.string({ message: 'champ manquant' }).trim().min(1, { message: '
 const optionnel = z.string().trim().default('');
 const textes = z.array(texte, { message: 'liste manquante' });
 const document = z.object({ texte, fichier: texte });
-const section = { menu: texte, chapitre: texte, titre: texte };
+const section = { menu: texte, chapitre: optionnel, titre: texte };
+/** Date de fin (AAAA-MM-JJ), facultative : passé ce jour, le bloc quitte le site. */
+const dateFin = z
+  .string()
+  .regex(/^(\d{4}-\d{2}-\d{2})?$/, { message: 'date attendue, au format 2026-12-06' })
+  .nullish()
+  .transform((date) => date ?? '');
 
 /** Écrans du trajet, dans l'ordre. Les ancres (#club…) en dépendent. */
 export const sectionIds = [
@@ -64,7 +70,6 @@ const schemas = {
     }),
   }),
   accueil: z.object({
-    surtitre: texte,
     titre: texte,
     texte,
     bouton_seances: texte,
@@ -98,7 +103,7 @@ const schemas = {
     ),
     interruptions: z.object({
       titre: texte,
-      periodes: z.array(z.object({ titre: texte, lignes: textes })),
+      periodes: z.array(z.object({ titre: texte, fin: dateFin, lignes: textes })),
       document,
     }),
   }),
@@ -114,10 +119,9 @@ const schemas = {
     liste: z.array(
       z.object({
         nom: texte,
-        initiales: z.string().trim().min(1, { message: 'ce champ est vide' }).max(3, { message: '3 lettres au plus' }),
         type: texte,
         photo: optionnel,
-        presentation: textes,
+        presentation: z.array(texte).default([]),
         fiche: optionnel,
       }),
     ),
@@ -146,12 +150,13 @@ const schemas = {
   }),
   stage: z.object({
     ...section,
+    fin: dateFin,
     accroche: texte,
     paragraphes: textes,
     rendez_vous: z.array(z.object({ titre: texte, prix: optionnel, paragraphes: textes })),
     document,
     programme: z.object({
-      chapitre: texte,
+      chapitre: optionnel,
       titre: texte,
       colonnes: z.array(z.object({ titre: texte, paragraphes: textes })),
     }),
@@ -188,7 +193,7 @@ function valider<K extends keyof Schemas>(nom: K, donnees: unknown): z.infer<Sch
       .join('\n');
     throw new Error(`Contenu invalide dans src/contenu/${nom}.json :\n${details}`);
   }
-  return resultat.data;
+  return resultat.data as z.infer<Schemas[K]>;
 }
 
 export const reglages = valider('reglages', reglagesJson);
@@ -206,8 +211,15 @@ export const contact = valider('contact', contactJson);
 
 export const association = reglages.association;
 
-/** Le stage s'affiche-t-il ? (réglage « afficher le stage »). */
-export const showStage = reglages.afficher.stage;
+/** Date du jour à Perrigny, au moment de la publication (le site est republié chaque nuit). */
+const aujourdhui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+const aVenir = (fin: string) => !fin || fin >= aujourdhui;
+
+/** Le stage s'affiche s'il est coché dans les réglages et que sa date de fin n'est pas passée. */
+export const showStage = reglages.afficher.stage && aVenir(stage.fin);
+
+/** Interruptions de cours en cours ou à venir. */
+export const interruptions = seances.interruptions.periodes.filter((periode) => aVenir(periode.fin));
 
 /** Menu du haut : une entrée par écran, libellés tirés de chaque section. */
 export const menu = [

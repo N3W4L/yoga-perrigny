@@ -1,36 +1,16 @@
 ---
-import { Picture } from 'astro:assets';
-import logo from '../assets/logo-yoga.png';
-import { association } from '../contenu';
+/** Pied de page commun : sous l'écran Contact de l'accueil et sur les pages de texte. */
+import { association, contact } from '../contenu';
 
 const base = import.meta.env.BASE_URL;
-const mailto = `mailto:${association.email}`;
 ---
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-row">
-      <a class="footer-brand" href={base}>
-        <Picture
-          src={logo}
-          formats={['avif', 'webp']}
-          fallbackFormat="png"
-          width={165}
-          height={68}
-          alt=""
-          quality={80}
-        />
-        Association Chemins d’Éveil
-      </a>
-      <nav aria-label="Pied de page">
-        <ul>
-          <li><a href={`${base}mentions-legales/`}>Mentions légales</a></li>
-          <li><a href={`${base}confidentialite/`}>Politique de confidentialité</a></li>
-          <li><a href={mailto}>Contact : {association.email}</a></li>
-          <li><a href={base + '#accueil'}>Haut de page</a></li>
-        </ul>
-      </nav>
-    </div>
-    <p class="footer-meta">Tous droits réservés</p>
+<footer class="footer tone-night">
+  <div class="wrap footer-row">
+    <p>Association {association.nom} · {contact.pied_de_page}</p>
+    <nav aria-label="Pied de page">
+      <a href={`${base}mentions-legales/`}>Mentions légales</a>
+      <a href={`${base}confidentialite/`}>Politique de confidentialité</a>
+    </nav>
   </div>
 </footer>

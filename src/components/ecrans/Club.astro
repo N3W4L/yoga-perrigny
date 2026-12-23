@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets';
+import { club } from '../../contenu';
+import { inline, siteUrl } from '../../lib/md';
+import { photo } from '../../lib/photos';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="club">
+  <div class="texte">
+    <Titre id="club" titre={club.titre} surtitre={club.chapitre} />
+    {club.paragraphes.map((paragraphe) => <p set:html={inline(paragraphe)} />)}
+    <p><a href={siteUrl(club.document.fichier)}>{club.document.texte}<span class="sr-only"> (PDF)</span></a></p>
+  </div>
+  <figure class="photo">
+    <Picture
+      src={photo(club.photo)!}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpeg"
+      widths={[400, 640, 840, 1100]}
+      sizes="(min-width: 48rem) 48vw, 100vw"
+      alt={club.photo_description}
+      quality={76}
+    />
+    {club.legende && <figcaption>{club.legende}</figcaption>}
+  </figure>
+</Ecran>

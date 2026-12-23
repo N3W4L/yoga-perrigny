@@ -1,0 +1,51 @@
+---
+/** Deux écrans : le stage, puis son programme. */
+import { stage } from '../../contenu';
+import { inline, siteUrl } from '../../lib/md';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="stage" ton="nuit">
+  <div class="texte">
+    <Titre id="stage" titre={stage.titre} surtitre={stage.chapitre} />
+    <p class="lede" set:html={inline(stage.accroche)} />
+    {stage.paragraphes.map((paragraphe) => <p set:html={inline(paragraphe)} />)}
+    <p class="actions">
+      <a class="btn" href={siteUrl(stage.document.fichier)}>
+        {stage.document.texte}<span class="sr-only"> (PDF)</span>
+      </a>
+    </p>
+  </div>
+  <ul class="rendez-vous">
+    {
+      stage.rendez_vous.map((rdv) => (
+        <li>
+          <div>
+            <h3>{rdv.titre}</h3>
+            {rdv.paragraphes.map((paragraphe) => (
+              <p set:html={inline(paragraphe)} />
+            ))}
+          </div>
+          {rdv.prix && <strong>{rdv.prix}</strong>}
+        </li>
+      ))
+    }
+  </ul>
+</Ecran>
+
+<Ecran id="programme" ton="nuit" parent="stage">
+  <Titre id="programme" titre={stage.programme.titre} surtitre={stage.programme.chapitre} />
+  <div class="colonnes">
+    {
+      stage.programme.colonnes.map((colonne) => (
+        <div>
+          <h3>{colonne.titre}</h3>
+          {colonne.paragraphes.map((paragraphe) => (
+            <p set:html={inline(paragraphe)} />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</Ecran>

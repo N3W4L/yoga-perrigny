@@ -1,31 +1,24 @@
 {
   "menu": "Professeures",
-  "chapitre": "L’équipe",
+  "chapitre": "",
   "titre": "Professeures",
   "liste": [
     {
       "nom": "Françoise Bataillard",
-      "initiales": "FB",
       "type": "Yoga classique",
       "photo": "",
-      "presentation": [
-        "Enseigne le yoga à l’association Chemins d’Éveil, à Perrigny."
-      ],
+      "presentation": [],
       "fiche": ""
     },
     {
       "nom": "Sandrine Peyronel",
-      "initiales": "SP",
       "type": "Yoga classique",
       "photo": "",
-      "presentation": [
-        "Enseigne le yoga à l’association Chemins d’Éveil, à Perrigny."
-      ],
+      "presentation": [],
       "fiche": ""
     },
     {
       "nom": "Anne-Marie Meudre",
-      "initiales": "AM",
       "type": "Yoga classique",
       "photo": "/photos/portrait-anne-marie-meudre.jpg",
       "presentation": [
@@ -36,7 +29,6 @@
     },
     {
       "nom": "Odile Sappez",
-      "initiales": "OS",
       "type": "Yoga adapté",
       "photo": "",
       "presentation": [

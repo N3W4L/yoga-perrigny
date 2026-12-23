@@ -1,0 +1,42 @@
+---
+import { accueil, association, reglages, showStage } from '../../contenu';
+import { inline } from '../../lib/md';
+import { logoPaths } from '../../scripts/logo';
+
+const logo = logoPaths();
+/** Une entrée vers le stage disparaît quand le stage est masqué ou passé. */
+const news = reglages.afficher.actualites ? accueil.a_la_une.filter((item) => showStage || item.cible !== 'stage') : [];
+---
+
+<section class="plane plane-accueil tone-night" id="accueil" aria-labelledby="accueil-titre">
+  <svg class="figure" viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true">
+    <g class="figure-lines">{logo.outline.map((d) => <path d={d} />)}</g>
+    <g class="figure-ticks">{logo.ticks.map((d) => <path d={d} />)}</g>
+  </svg>
+  <div class="wrap plane-body">
+    <h1 id="accueil-titre" set:html={inline(accueil.titre)} />
+    <p class="lede" set:html={inline(accueil.texte)} />
+    <div class="actions">
+      <a class="btn" href="#seances">{accueil.bouton_seances}</a>
+      <a class="btn btn-line" href={`mailto:${association.email}`}>{accueil.bouton_ecrire}</a>
+    </div>
+    {
+      news.length > 0 && (
+        <nav class="news" aria-labelledby="news-titre">
+          <p id="news-titre">{accueil.a_la_une_titre}</p>
+          <ul>
+            {news.map((item) => (
+              <li>
+                <a href={`#${item.cible}`}>{item.texte}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+  <p class="wrap hero-foot">
+    <span>{association.rue}, {association.code_postal} {association.ville}</span>
+    <a href="#club">Défiler</a>
+  </p>
+</section>

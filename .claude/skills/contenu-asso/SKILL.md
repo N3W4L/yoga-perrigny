@@ -29,9 +29,10 @@ description: Règles de contenu du site de l'association Chemins d'Éveil (yoga 
 - **Grille des séances** : `src/contenu/seances.json`. Les créneaux des
   professeures et du yoga adapté en sont tirés (`slotsOf`, `adaptedSlots`).
 - **Stage** : la case `afficher.stage` de `reglages.json` le masque partout.
-  **Après le 6 décembre 2026 : la décocher.**
+  Il se retire aussi après sa date `fin` (`stage.json`) ; de même pour chaque
+  période d'interruption (`seances.json`).
 - `public/documents/` : les PDF de l'association.
-- `src/pages/index.astro` : la mise en page et l'ordre des écrans (`stations`).
+- `src/pages/index.astro` : l'ordre des écrans ; `src/components/ecrans/` : leur mise en page.
   Le menu du haut se construit depuis `menu` (`src/contenu/index.ts`).
 - Mise en forme autorisée dans les textes : `*italique*`, `**gras**`,
   `[lien](adresse)` (rendu par `src/lib/md.ts`).
@@ -60,4 +61,4 @@ description: Règles de contenu du site de l'association Chemins d'Éveil (yoga 
 ## Après une modification
 
 Lancer la compétence `verifier-site` : un texte plus long peut faire déborder un
-écran du trajet 3D en 1280×720.
+écran du trajet 3D en 1366×650.

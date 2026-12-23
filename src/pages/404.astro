@@ -10,14 +10,11 @@ import Base from '../layouts/Base.astro';
   noindex
 >
   <Header />
-  <main id="contenu" class="page-main">
-    <div class="wrap prose">
-      <p class="eyebrow">404</p>
+  <main id="contenu" class="page">
+    <div class="wrap page-texte">
       <h1>Page introuvable</h1>
-      <p class="lede">Cette adresse ne correspond à aucune page.</p>
-      <p class="stack-top">
-        <a class="btn" href={import.meta.env.BASE_URL}>Retour à l’accueil</a>
-      </p>
+      <p>Cette adresse ne correspond à aucune page du site.</p>
+      <p class="actions"><a class="btn" href={import.meta.env.BASE_URL}>Retour à l’accueil</a></p>
     </div>
   </main>
   <Footer />

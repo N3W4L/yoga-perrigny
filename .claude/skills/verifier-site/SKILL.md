@@ -1,12 +1,12 @@
 ---
 name: verifier-site
-description: Vérifier le site Chemins d'Éveil après une modification - build, captures de chaque écran du trajet 3D (ordinateur et mobile), contraste du texte et fluidité du défilement. À lancer avant tout commit qui touche la présentation, le CSS ou souffle.ts.
+description: Vérifier le site Chemins d'Éveil après une modification - build, captures de chaque écran du trajet 3D (ordinateur et mobile), contraste du texte et fluidité du défilement. À lancer avant tout commit qui touche la présentation, le CSS ou trajet.ts.
 ---
 
 # Vérifier le site
 
-Le site est une page unique en « trajet » : sur ordinateur (plus de 720 px, sans
-mouvement réduit), chaque section est un écran et le défilement plonge de l'une
+Le site est une page unique en « trajet » : sur ordinateur (partout
+sauf smartphone), chaque section est un écran et le défilement plonge de l'une
 à l'autre. Sur mobile, la page est à plat. Il faut vérifier les deux.
 
 ## 1. Construire et servir
@@ -24,12 +24,9 @@ Le build doit finir par `Complete!` sans erreur.
 node .claude/skills/verifier-site/scripts/captures.cjs http://127.0.0.1:4321/yoga-perrigny/ <dossier> <préfixe>
 ```
 
-- Une capture par écran en 1440×900 et 1280×720, plus la page mobile entière (390 px).
-- La sortie signale `⚠ déborde` quand le contenu d'un écran dépasse la hauteur
-  ou passe sous la barre de navigation : en 3D, rien ne défile à l'intérieur d'un
-  écran, ce qui dépasse est perdu. Le 1280×720 est le cas le plus serré.
+- Une capture par écran en 1440×900 et 1366×650, plus la page mobile entière (390 px).
 - Regarder les captures (assemblées en planche si besoin) : alignements, espace vide,
-  textes qui se chevauchent avec les anneaux.
+  lisibilité du texte sur les traits du logo.
 
 Pour une comparaison avant/après, copier `dist/` avant la modification, la servir
 sur un autre port (`python3 -m http.server 4400 --directory <copie-parente>`) et
@@ -41,10 +38,10 @@ comparer les mêmes captures pixel par pixel.
 node .claude/skills/verifier-site/scripts/tailles.cjs
 ```
 
-14 tailles, du petit mobile (320 px) au grand écran (2560 px), plus le
-téléphone en paysage. Le trajet 3D ne s'active que si chaque écran tient (≥ 1200 × 580, ≥ 1000 × 700 ou ≥ 768 × 880 px)
-(souffle.ts) ; en dessous, lecture à plat. Toute ligne autre que « OK »
-signale un écran coupé ou un débordement horizontal.
+15 tailles, du petit mobile (320 px) au grand écran (2560 px). Toute ligne autre
+que « OK » signale un contenu coupé (rien ne défile à l'intérieur d'un écran 3D),
+passé sous l'en-tête ou qui déborde à droite. Accepté : Professeures à 1024×600
+(8 px sous l'en-tête).
 
 ## 3. Contraste
 
@@ -52,15 +49,13 @@ signale un écran coupé ou un débordement horizontal.
 node .claude/skills/verifier-site/scripts/contraste.cjs http://127.0.0.1:4321/yoga-perrigny/
 ```
 
-Liste les textes sous le seuil WCAG AA (4,5:1, ou 3:1 pour les grands textes)
-sur chaque écran en mode 3D. La version à plat (mobile, fond sable) se vérifie
-avec axe-core en 390 px (section 4 bis). Aucune ligne = tout passe. Le fond pris par défaut
-est le vert sombre du tunnel.
+Textes sous le seuil WCAG AA (4,5:1, ou 3:1 pour les grands), en 3D et à plat,
+sur les fonds de nuit et de jour. « 0 défaut » = tout passe.
 
 ## 3 bis. Retours à la ligne évitables
 
 ```bash
-node .claude/skills/verifier-site/scripts/lignes.cjs http://127.0.0.1:4321/yoga-perrigny/ 1280 720
+node .claude/skills/verifier-site/scripts/lignes.cjs http://127.0.0.1:4321/yoga-perrigny/ 1366 650
 ```
 
 Liste, écran par écran, les textes coupés sur 2 ou 3 lignes dont la dernière
@@ -69,7 +64,7 @@ Faux positifs connus : le grand titre de l'accueil (deux lignes voulues), le
 pied de l'accueil, les boutons, l'adresse e-mail du contact. Pour des
 citations ou de la prose, quelques retours sont normaux.
 
-## 4. Fluidité (si on touche au trajet, au CSS des écrans ou à souffle.ts)
+## 4. Fluidité (si on touche au trajet, au CSS des écrans ou à trajet.ts)
 
 ```bash
 node .claude/skills/verifier-site/scripts/perf.cjs http://127.0.0.1:4321/yoga-perrigny/ [url-de-comparaison]
@@ -92,5 +87,5 @@ au-dessus de 17 ms signale une régression : voir la compétence `plongee-3d`.
 
 - Console sans erreur ni violation de CSP (la CSP interdit les attributs `style`
   et les scripts en ligne, sauf le bloc JSON-LD).
-- Mobile et `prefers-reduced-motion` : la page doit rester à plat et lisible.
+- Smartphone : la page est à plat. `prefers-reduced-motion` ne coupe pas la 3D (choix du club).
 - Les captures sont des fichiers de travail : ne pas les commiter.

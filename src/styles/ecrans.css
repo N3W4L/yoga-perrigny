@@ -1,0 +1,629 @@
+/* Les écrans de l'accueil : une composition par sujet, dans l'ordre du trajet.
+   Ces règles valent à plat (smartphone) comme dans le trajet 3D ; ce qui est
+   propre à la plongée est dans trajet.css. « Large » = fenêtre plus large que haute. */
+
+.plane {
+  padding-block: calc(var(--u) * 4);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.plane-body > * + *,
+.texte > * + * {
+  margin-top: calc(var(--u) * 0.9);
+}
+
+/* Le second bloc d'un écran se détache du premier. */
+.plane-body > .texte + * {
+  margin-top: calc(var(--u) * 2.2);
+}
+
+.entete > p {
+  margin-top: calc(var(--u) * 0.6);
+}
+
+.surtitre {
+  margin-bottom: calc(var(--u) * 0.35);
+  color: var(--link);
+  font-size: var(--t-body);
+}
+
+.plane h2 {
+  font-size: var(--t-title);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.plane h3 {
+  font-size: var(--t-h3);
+  letter-spacing: -0.01em;
+}
+
+.plane .lede {
+  font-family: var(--serif);
+  font-size: var(--t-lede);
+  line-height: 1.3;
+  color: var(--link);
+}
+
+.plane .actions {
+  margin-top: calc(var(--u) * 1.5);
+}
+
+.photo picture {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  margin-top: calc(var(--u) * 0.5);
+  color: var(--fg-2);
+  font-size: var(--t-small);
+}
+
+/* ---------- Accueil ---------- */
+
+.plane-accueil {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  margin-top: calc(var(--header-h) * -1);
+  padding-block: var(--header-h) 1.25rem;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 62%, var(--night-2), var(--night) 62%);
+}
+
+.figure {
+  align-self: center;
+  flex: 0 1 17rem;
+  min-height: 0;
+  max-width: 80vw;
+  margin-block: 0.75rem 1.5rem;
+  overflow: visible;
+}
+
+.figure path {
+  fill: none;
+  stroke: var(--link);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.figure-ticks {
+  opacity: 0.4;
+}
+
+.plane-accueil h1 {
+  font-size: calc(var(--u) * 3.7);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.plane-accueil h1 em {
+  display: block;
+  color: var(--accent);
+}
+
+.plane-accueil .lede {
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: calc(var(--u) * 1.1);
+  line-height: 1.45;
+}
+
+.news {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.news p {
+  color: var(--fg-2);
+}
+
+.news ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  color: var(--fg-2);
+  font-size: var(--t-small);
+}
+
+.hero-foot a {
+  color: inherit;
+}
+
+/* ---------- Séances ---------- */
+
+.semaine > li {
+  padding-block: calc(var(--u) * 1.1);
+  border-top: 1px solid var(--line);
+}
+
+.semaine h3 {
+  margin-bottom: calc(var(--u) * 0.4);
+}
+
+.semaine ul {
+  display: grid;
+  gap: calc(var(--u) * 0.7);
+}
+
+.semaine ul li {
+  display: grid;
+  gap: 0 calc(var(--u) * 1.5);
+  align-items: baseline;
+}
+
+.heure {
+  font-family: var(--serif);
+  font-size: calc(var(--u) * 1.55);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.adapte {
+  margin-left: 0.6em;
+  padding: 0.1em 0.65em 0.15em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 35%, var(--bg));
+  font-size: var(--t-small);
+  white-space: nowrap;
+}
+
+.pauses {
+  font-size: var(--t-small);
+}
+
+.pauses > * + * {
+  margin-top: calc(var(--u) * 0.6);
+}
+
+.pauses h4 {
+  font-weight: 500;
+  font-size: inherit;
+}
+
+/* ---------- Yoga adapté ---------- */
+
+.fiche {
+  padding: calc(var(--u) * 1.6);
+  border-radius: var(--radius);
+  background: var(--night);
+  color: var(--fg);
+}
+
+.fiche > div + div {
+  margin-top: calc(var(--u) * 1.3);
+}
+
+.fiche dt {
+  color: var(--fg-2);
+}
+
+.fiche dd {
+  font-size: calc(var(--u) * 1.1);
+}
+
+.fiche dd strong,
+.fiche dd span {
+  display: block;
+}
+
+.fiche dd strong {
+  font-family: var(--serif);
+  font-size: calc(var(--u) * 1.4);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ---------- Professeures ---------- */
+
+.equipe {
+  display: grid;
+  column-gap: calc(var(--u) * 2.5);
+  font-size: var(--t-small);
+}
+
+.equipe > li {
+  position: relative;
+  display: grid;
+  gap: calc(var(--u) * 0.7) calc(var(--u) * 2);
+  padding-block: calc(var(--u) * 0.85);
+  border-top: 1px solid var(--line);
+}
+
+.equipe .type {
+  margin-top: calc(var(--u) * 0.2);
+  color: var(--link);
+}
+
+.parcours > * + * {
+  margin-top: calc(var(--u) * 0.5);
+}
+
+.equipe picture {
+  position: absolute;
+  top: calc(var(--u) * 0.85);
+  right: 0;
+}
+
+.equipe img {
+  width: calc(var(--u) * 4.5);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ---------- Tarifs ---------- */
+
+.prix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 1.75) calc(var(--u) * 1.5);
+}
+
+.plane .plane-body > .prix {
+  margin-top: calc(var(--u) * 2);
+}
+
+.prix h3 {
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  letter-spacing: 0;
+}
+
+.prix strong {
+  display: block;
+  margin-bottom: calc(var(--u) * 0.45);
+  font-family: var(--serif);
+  font-size: calc(var(--u) * 3);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.prix span {
+  display: block;
+  color: var(--fg-2);
+  font-size: var(--t-small);
+}
+
+.plane .plane-body > .essai {
+  margin-top: calc(var(--u) * 2.4);
+}
+
+.essai ul {
+  display: grid;
+  gap: calc(var(--u) * 0.7) calc(var(--u) * 1.5);
+  margin-top: calc(var(--u) * 0.8);
+}
+
+/* ---------- Inscriptions ---------- */
+
+.envoi ul {
+  display: grid;
+  gap: calc(var(--u) * 1.4) calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 1.1);
+}
+
+.envoi li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ---------- Stage, programme ---------- */
+
+.rendez-vous > li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 1.5);
+  padding-block: calc(var(--u) * 1.2);
+  border-top: 1px solid var(--line);
+}
+
+.rendez-vous p {
+  margin-top: calc(var(--u) * 0.4);
+}
+
+.rendez-vous strong {
+  font-family: var(--serif);
+  font-size: calc(var(--u) * 2.6);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.colonnes {
+  display: grid;
+  gap: calc(var(--u) * 2) calc(var(--u) * 2.5);
+}
+
+.plane .plane-body > .colonnes {
+  margin-top: calc(var(--u) * 2);
+}
+
+.colonnes p {
+  margin-top: calc(var(--u) * 0.6);
+  font-size: var(--t-small);
+}
+
+/* ---------- Témoignages ---------- */
+
+.citation p {
+  font-family: var(--serif);
+  font-size: calc(var(--u) * 1.75);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.plane figcaption {
+  margin-top: calc(var(--u) * 0.5);
+  color: var(--fg-2);
+}
+
+.voix {
+  font-size: var(--t-small);
+}
+
+.voix p + p {
+  margin-top: calc(var(--u) * 0.35);
+}
+
+.voix figure {
+  break-inside: avoid;
+  padding-bottom: calc(var(--u) * 1.5);
+}
+
+.voix figcaption {
+  margin-top: calc(var(--u) * 0.25);
+  color: var(--link);
+  font-weight: 500;
+}
+
+/* ---------- Lieu, contact ---------- */
+
+.adresse {
+  font-family: var(--serif);
+  font-size: calc(var(--u) * 1.9);
+  line-height: 1.15;
+}
+
+.plane .ressources {
+  margin-top: calc(var(--u) * 1.6);
+  font-size: var(--t-small);
+}
+
+.plane-contact {
+  padding-bottom: 0;
+}
+
+.plane-contact .footer {
+  margin-top: calc(var(--u) * 4);
+}
+
+.courriel {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 8vw, calc(var(--u) * 4));
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-underline-offset: 0.12em;
+}
+
+.personne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+/* ---------- Tablette et plus : horaires en lignes ---------- */
+
+@media (min-width: 48rem) {
+  .semaine > li {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 7) 1fr;
+    align-items: baseline;
+  }
+
+  .semaine h3 {
+    margin: 0;
+  }
+
+  .semaine ul li {
+    grid-template-columns: calc(var(--u) * 14) 1fr;
+  }
+
+  .semaine > li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (min-width: 48rem) and (max-aspect-ratio: 1/1) {
+  .pauses {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--u) * 0.8) calc(var(--u) * 2);
+  }
+
+  .pauses > * + * {
+    margin-top: 0;
+  }
+
+  .pauses h3 {
+    grid-column: 1 / -1;
+  }
+
+  .prix,
+  .essai ul,
+  .envoi ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Fenêtre large : compositions en colonnes ---------- */
+
+@media (min-width: 48rem) and (min-aspect-ratio: 1/1) {
+  :root {
+    --t-title: calc(var(--u) * 3.6);
+  }
+
+  .plane:is(.plane-club, .plane-seances, .plane-adapte, .plane-inscriptions, .plane-stage, .plane-paroles, .plane-lieu) .plane-body {
+    display: grid;
+    align-items: center;
+    gap: calc(var(--u) * 4);
+  }
+
+  .plane:not(.plane-accueil) .plane-body:has(> .texte) > * {
+    margin-top: 0;
+  }
+
+  .plane-accueil .plane-body {
+    max-width: none;
+  }
+
+  .plane-accueil h1 {
+    font-size: min(calc(var(--u) * 7), 17dvh);
+  }
+
+  .plane-accueil .lede {
+    max-width: 27em;
+    margin-top: calc(var(--u) * 1.6);
+    font-size: calc(var(--u) * 1.2);
+  }
+
+  .plane-accueil .news {
+    margin-top: calc(var(--u) * 1.6);
+  }
+
+  .plane-club .plane-body {
+    grid-template-columns: 5fr 6fr;
+  }
+
+  .plane.plane-seances .plane-body {
+    grid-template-columns: 4fr 7fr;
+    row-gap: calc(var(--u) * 1.8);
+  }
+
+  .semaine {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .plane-seances .texte:not(:last-child) {
+    align-self: end;
+  }
+
+  .plane-seances .semaine:last-child {
+    grid-row: 1;
+  }
+
+  .pauses {
+    align-self: start;
+  }
+
+  .fiche dd strong {
+    font-size: calc(var(--u) * 1.75);
+  }
+
+  .plane-adapte .plane-body {
+    grid-template-columns: 6fr 5fr;
+  }
+
+  .plane-inscriptions .plane-body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .plane-stage .plane-body {
+    grid-template-columns: 5fr 6fr;
+  }
+
+  .plane-paroles .plane-body {
+    grid-template-columns: 4fr 7fr;
+    gap: calc(var(--u) * 3);
+  }
+
+  .plane-lieu .plane-body {
+    grid-template-columns: 6fr 5fr;
+  }
+
+  /* Le lieu inverse la composition du club : photo à gauche. */
+  .plane-lieu .photo {
+    order: -1;
+  }
+
+  .fiche {
+    padding: calc(var(--u) * 2.4);
+  }
+
+  /* Sans texte de présentation, deux professeures par rangée. */
+  .equipe {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .equipe .detail {
+    grid-column: 1 / -1;
+    grid-template-columns: calc(var(--u) * 14) 1fr;
+  }
+
+  .parcours {
+    columns: 2;
+    column-gap: calc(var(--u) * 2.5);
+    padding-right: calc(var(--u) * 7);
+  }
+
+  .parcours > * {
+    break-inside: avoid;
+  }
+
+  .prix {
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 11), 1fr));
+  }
+
+  .prix strong {
+    font-size: calc(var(--u) * 4.2);
+  }
+
+  .essai ul {
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 11), 1fr));
+  }
+
+  .envoi ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .colonnes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .voix {
+    columns: 2;
+    column-gap: calc(var(--u) * 2.5);
+  }
+
+  .citation p {
+    font-size: calc(var(--u) * 2);
+  }
+}

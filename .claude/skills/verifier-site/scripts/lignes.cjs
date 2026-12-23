@@ -1,25 +1,19 @@
 // Repère les textes coupés sur 2 ou 3 lignes dont la dernière ligne est courte
 // (« veuve ») : souvent un retour à la ligne évitable. Mode 3D, chaque écran.
 // Usage : node lignes.cjs <url> [largeur] [hauteur]
-const { chromium } = require('playwright');
+const { chromium, ouvrir, aller } = require('./commun.cjs');
 const url = process.argv[2] || 'http://127.0.0.1:4321/yoga-perrigny/';
 const width = Number(process.argv[3] || 1440);
 const height = Number(process.argv[4] || 900);
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width, height } });
-  await p.goto(url, { waitUntil: 'networkidle' });
-  const n = await p.locator('.plane').count();
+  const { p, n } = await ouvrir(b, width, height, url);
   for (let i = 0; i < n; i++) {
-    await p.evaluate((i) => {
-      const [a, b] = document.querySelectorAll('.snap-stop');
-      scrollTo(0, i * (a && b ? b.offsetTop - a.offsetTop : innerHeight));
-    }, i);
-    await p.waitForTimeout(350);
+    await aller(p, i);
     const rows = await p.evaluate((i) => {
       const plane = document.querySelectorAll('.plane')[i];
       const out = [];
-      for (const el of plane.querySelectorAll('p, li, h1, h2, h3, h4, figcaption, .fine, .who, .label, .hours, .sum, strong, span')) {
+      for (const el of plane.querySelectorAll('p, li, h1, h2, h3, h4, figcaption, dd, strong, span')) {
         if (!el.getClientRects().length) continue;
         // Bloc de texte « feuille » : on ignore les conteneurs dont un enfant bloc est déjà mesuré.
         if ([...el.children].some((c) => /^(P|LI|DIV|UL|H\d)$/.test(c.tagName))) continue;

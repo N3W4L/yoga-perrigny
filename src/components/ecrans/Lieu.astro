@@ -1,0 +1,41 @@
+---
+import { Picture } from 'astro:assets';
+import { association, lieu, reglages } from '../../contenu';
+import { inline } from '../../lib/md';
+import { photo } from '../../lib/photos';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="lieu">
+  <div class="texte">
+    <Titre id="lieu" titre={lieu.titre} surtitre={lieu.chapitre} />
+    <p class="adresse">
+      {association.rue}<br />
+      {association.code_postal} {association.ville}
+    </p>
+    <p>{association.salle}. {lieu.texte_acces}.</p>
+    <p class="actions"><a class="btn" href={reglages.itineraire}>{lieu.texte_itineraire}</a></p>
+    {
+      lieu.ressources.length > 0 && (
+        <ul class="ressources">
+          {lieu.ressources.map((ressource) => (
+            <li set:html={inline(ressource)} />
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  <figure class="photo">
+    <Picture
+      src={photo(lieu.photo)!}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpeg"
+      widths={[400, 640, 840, 1024]}
+      sizes="(min-width: 48rem) 52vw, 100vw"
+      alt={lieu.photo_description}
+      quality={74}
+    />
+    {lieu.legende && <figcaption>{lieu.legende}</figcaption>}
+  </figure>
+</Ecran>

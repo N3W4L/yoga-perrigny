@@ -1,0 +1,486 @@
+/* Spectral (Production Type) et DM Sans (Google Fonts), sous licence OFL.
+   Fichiers latin uniquement : couvre le français, y compris œ.
+   Servis par le site, sans CDN. */
+
+@font-face {
+  font-family: Spectral;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/spectral-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Spectral;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/spectral-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/dm-sans-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/dm-sans-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Repères ----------
+   Toutes les tailles dérivent de --u, l'unité de l'écran. En lecture à plat
+   elle vaut 18 px ; dans le trajet 3D elle suit la fenêtre (trajet.css), si
+   bien que la composition garde les mêmes proportions sur tous les écrans. */
+
+:root {
+  --night: #131c17;
+  --night-2: #22332a;
+  --paper: #f5f0e6;
+  --paper-2: #e9e1d1;
+  --sand: #f4eee3;
+  --ink: #1c211d;
+  --accent: #e3a83f;
+  --accent-hover: #edb95c;
+
+  --serif: Spectral, 'Iowan Old Style', Palatino, Georgia, serif;
+  --sans: 'DM Sans', 'Segoe UI', sans-serif;
+
+  --u: 1.125rem;
+  --t-small: calc(var(--u) * 0.94);
+  --t-body: var(--u);
+  --t-h3: calc(var(--u) * 1.35);
+  --t-lede: calc(var(--u) * 1.45);
+  --t-title: calc(var(--u) * 2.6);
+  --radius: 0.5rem;
+  --header-h: 4.5rem;
+  color-scheme: light;
+}
+
+/* Deux lumières, un seul jeu de noms : --fg texte, --fg-2 texte discret,
+   --link liens et petits titres, --line filets. */
+:root,
+.tone-day {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-2: #505a51;
+  --link: #2f5040;
+  --line: #c9c3b2;
+}
+
+.tone-night {
+  --bg: var(--night);
+  --fg: var(--sand);
+  --fg-2: #c3cabf;
+  --link: #e4d3ac;
+  --line: #46574c;
+}
+
+/* ---------- Socle ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) - 4px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(ul, ol) {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 500;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a[href^='tel:'] {
+  white-space: nowrap;
+}
+
+abbr {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 45%, white);
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 80;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: var(--night);
+  color: var(--sand);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.wrap {
+  width: min(76rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* ---------- Boutons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6em 1.35em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--night);
+  font-size: var(--t-body);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn-line {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  background: transparent;
+  color: inherit;
+}
+
+.btn-line:hover {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- En-tête ---------- */
+
+.header {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-h);
+  padding-inline: 1.25rem;
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 240ms, color 240ms;
+}
+
+.header-logo {
+  color: inherit;
+}
+
+.header-logo svg {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+}
+
+.header-links,
+.header-write {
+  display: none;
+}
+
+.header .btn {
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+
+.header a[data-nav-link] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker,
+.menu:not([open]) .menu-close,
+.menu[open] .menu-open {
+  display: none;
+}
+
+.menu[open] summary {
+  position: relative;
+  z-index: 60;
+  color: var(--sand);
+}
+
+.menu-panel {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 5.5rem 1.25rem 2rem;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.menu:not([open]) .menu-panel {
+  display: none;
+}
+
+.menu-panel nav {
+  display: grid;
+}
+
+.menu-panel nav a {
+  padding-block: 0.3rem;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4.6dvh, 2.25rem);
+  line-height: 1.25;
+}
+
+.menu-panel .is-active {
+  color: var(--accent);
+}
+
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+
+@media (min-width: 75rem) {
+  .menu {
+    display: none;
+  }
+
+  .header {
+    padding-inline: 2.5rem;
+  }
+
+  .header-write {
+    display: inline-flex;
+  }
+
+  .header-links {
+    display: flex;
+    gap: clamp(0.9rem, 1.55vw, 1.75rem);
+    font-size: 1rem;
+  }
+
+  .header-links a {
+    padding-block: 0.6rem;
+    border-block: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .header-links a:hover {
+    border-bottom-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+
+  .header-links .is-active {
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* ---------- Pied de page ---------- */
+
+.footer {
+  padding-block: 1.5rem;
+  background: var(--bg);
+  color: var(--fg-2);
+  font-size: 1rem;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer a {
+  color: inherit;
+}
+
+/* ---------- Pages de texte : mentions, confidentialité, 404 ---------- */
+
+.page {
+  flex: 1;
+  padding-block: clamp(2.5rem, 7vw, 5rem) clamp(4rem, 9vw, 7rem);
+}
+
+.page-texte > * {
+  max-width: 42rem;
+}
+
+.page-texte h1 {
+  margin-bottom: 2rem;
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+}
+
+.page-texte h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.85rem;
+}
+
+.page-texte h3 {
+  margin: 1.75rem 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.page-texte :is(p, ul, ol, table) + :is(p, ul, ol, table),
+.page-texte li + li {
+  margin-top: 0.8rem;
+}
+
+.page-texte :is(ul, ol) {
+  padding-left: 1.2rem;
+  list-style: revert;
+}
+
+.page-texte .actions {
+  margin-top: 2rem;
+}
+
+.page-texte a {
+  overflow-wrap: anywhere;
+}
+
+.page-texte table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.page-texte :is(th, td) {
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.page-texte th {
+  font-weight: 500;
+}
+
+/* ---------- Préférences et impression ---------- */
+
+/* Le trajet 3D reste animé à la demande du club ; la lecture à plat suit le réglage. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.journey-3d),
+  html:not(.journey-3d) * {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+@media print {
+  .header,
+  .btn {
+    display: none;
+  }
+}

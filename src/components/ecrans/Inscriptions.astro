@@ -1,0 +1,39 @@
+---
+import { inscriptions } from '../../contenu';
+import { inline, siteUrl } from '../../lib/md';
+import Ecran from '../Ecran.astro';
+import Titre from '../Titre.astro';
+---
+
+<Ecran id="inscriptions">
+  <div class="texte">
+    <Titre id="inscriptions" titre={inscriptions.titre} surtitre={inscriptions.chapitre} />
+    {inscriptions.paragraphes.map((paragraphe) => <p set:html={inline(paragraphe)} />)}
+    <p class="actions">
+      <a class="btn" href={siteUrl(inscriptions.document.fichier)}>
+        {inscriptions.document.texte}<span class="sr-only"> (PDF)</span>
+      </a>
+    </p>
+  </div>
+  <div class="envoi">
+    <h3>{inscriptions.envoi_titre}</h3>
+    <ul>
+      {
+        inscriptions.contacts.map((personne) => (
+          <li>
+            <strong>{personne.nom}</strong>
+            {personne.adresse.map((ligne) => (
+              <span>{ligne}</span>
+            ))}
+            {personne.telephone_affiche && (
+              <a href={`tel:${personne.telephone || personne.telephone_affiche.replace(/\s/g, '')}`}>
+                {personne.telephone_affiche}
+              </a>
+            )}
+            {personne.email && <a href={`mailto:${personne.email}`}>{personne.email}</a>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Ecran>
